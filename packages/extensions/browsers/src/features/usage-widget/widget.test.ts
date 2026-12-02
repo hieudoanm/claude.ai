@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { UsageData } from './messages';
+import type { UsageData } from '../../shared/messages';
 import { mountUsageWidget, REFRESH_EVENT, WIDGET_HOST_ID } from './widget';
 
 const usage: UsageData = {

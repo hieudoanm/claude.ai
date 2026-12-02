@@ -1,4 +1,4 @@
-import type { UsageData } from './messages';
+import type { UsageData } from '../../shared/messages';
 
 export const WIDGET_HOST_ID = 'claude-usage-widget';
 export const REFRESH_EVENT = 'claude-usage:refresh';

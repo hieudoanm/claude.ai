@@ -5,9 +5,11 @@ Claude usage browser extension. TypeScript, Manifest V3 (Chromium) + V2
 
 ## Structure
 
-- `src/` — content script, background worker, popup; shared logic in `lib/`
-  (`usage.ts` API chain, `widget.ts` shadow-DOM widget, `messages.ts`
-  action constants)
+- `src/content/` — content script entry (`index.ts`)
+- `src/popup/` — popup entry (`index.ts`)
+- `src/features/usage-widget/` — `usage.ts` same-origin API chain,
+  `widget.ts` shadow-DOM widget, `pages.ts` URL predicate
+- `src/shared/` — `messages.ts` action constants/types, `logger.ts`
 - `dist/v2` + `dist/v3` — built extension bundles (webpack)
 - `download/` — packaged `claude-usage-v{2,3}.{zip,xpi,crx}` artifacts
 
@@ -27,12 +29,12 @@ make zip|xpi|crx      # package artifacts into download/
 
 - Content script + manifests are scoped to `claude.ai` / `*.claude.ai` only —
   do not widen host permissions.
-- `lib/usage.ts` owns the same-origin API chain (`/api/organizations` →
+- `features/usage-widget/usage.ts` owns the same-origin API chain (`/api/organizations` →
   `/api/organizations/{id}/usage`). Keep it DOM-free and side-effect-free so
   it stays unit-testable; `fetchImpl` is injectable for tests.
-- `lib/widget.ts` renders inside a shadow root — never rely on page CSS, and
+- `features/usage-widget/widget.ts` renders inside a shadow root — never rely on page CSS, and
   keep all widget styling in the `STYLES` string.
-- Message actions live in `lib/messages.ts` — content script and popup both
+- Message actions live in `shared/messages.ts` — content script and popup both
   import the constants; never string-literal actions.
 - The enabled toggle is `storage.sync['enabled']` (default on); the content
   script mounts/unmounts the widget on `storage.onChanged`.

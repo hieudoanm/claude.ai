@@ -2,9 +2,9 @@ import {
   ENABLED_KEY,
   GET_USAGE_ACTION,
   REFRESH_USAGE_ACTION,
-} from './lib/messages';
-import type { UsageResponse, UsageWindow } from './lib/messages';
-import { isClaudeUrl } from './lib/pages';
+} from '../shared/messages';
+import type { UsageResponse, UsageWindow } from '../shared/messages';
+import { isClaudeUrl } from '../features/usage-widget/pages';
 
 const enabledToggle = document.getElementById(
   'enabledToggle'

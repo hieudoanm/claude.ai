@@ -1,14 +1,17 @@
-import { createLogger } from './utils/log';
+import { createLogger } from '../shared/logger';
 import {
   ENABLED_KEY,
   GET_USAGE_ACTION,
   REFRESH_USAGE_ACTION,
-} from './lib/messages';
-import type { UsageData, UsageResponse } from './lib/messages';
-import { isClaudeUrl } from './lib/pages';
-import { fetchUsageResult } from './lib/usage';
-import { mountUsageWidget, REFRESH_EVENT } from './lib/widget';
-import type { UsageWidget } from './lib/widget';
+} from '../shared/messages';
+import type { UsageData, UsageResponse } from '../shared/messages';
+import { isClaudeUrl } from '../features/usage-widget/pages';
+import { fetchUsageResult } from '../features/usage-widget/usage';
+import {
+  mountUsageWidget,
+  REFRESH_EVENT,
+} from '../features/usage-widget/widget';
+import type { UsageWidget } from '../features/usage-widget/widget';
 
 const log = createLogger('Content:');
 

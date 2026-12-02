@@ -6,11 +6,11 @@ import {
 } from './lib/messages';
 import type { UsageData, UsageResponse } from './lib/messages';
 import { isClaudeUrl } from './lib/pages';
-import { fetchUsage } from './lib/usage';
+import { fetchUsageResult } from './lib/usage';
 import { mountUsageWidget, REFRESH_EVENT } from './lib/widget';
 import type { UsageWidget } from './lib/widget';
 
-const log = createLogger('usage');
+const log = createLogger('Content:');
 
 const GUARD = 'data-claude-usage';
 const REFRESH_MS = 5 * 60 * 1000;
@@ -19,6 +19,7 @@ const STALE_MS = 60 * 1000;
 let widget: UsageWidget | null = null;
 let latest: UsageData | null = null;
 let hasError = false;
+let errorDetail: string | null = null;
 let enabled = true;
 let lastFetchAt = 0;
 
@@ -26,6 +27,7 @@ const response = (): UsageResponse => ({
   enabled,
   data: latest,
   error: hasError,
+  detail: errorDetail ?? undefined,
 });
 
 const refresh = async (force = false): Promise<void> => {
@@ -33,25 +35,29 @@ const refresh = async (force = false): Promise<void> => {
     return;
   }
   try {
-    const data = await fetchUsage();
+    const { data, error } = await fetchUsageResult();
     lastFetchAt = Date.now();
     if (data) {
       latest = data;
       hasError = false;
+      errorDetail = null;
     } else {
       hasError = true;
+      errorDetail = error?.message ?? null;
+      log.warn('usage fetch failed', error);
     }
   } catch (err) {
     log.warn('usage fetch failed', err);
     hasError = true;
+    errorDetail = String(err);
   }
-  widget?.setUsage(latest, hasError);
+  widget?.setUsage(latest, hasError, errorDetail);
 };
 
 const mount = (): void => {
   if (widget || !enabled) return;
   widget = mountUsageWidget(document);
-  widget.setUsage(latest, hasError);
+  widget.setUsage(latest, hasError, errorDetail);
   void refresh(true);
 };
 

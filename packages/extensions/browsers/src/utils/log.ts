@@ -20,9 +20,9 @@ const bindLevel = (
 ): ((...args: unknown[]) => void) => {
   return (...args: unknown[]) => {
     if (prefix) {
-      console[level]('[TAB-X]', timestamp(), prefix, ...args);
+      console[level]('[CLAUDE]', timestamp(), prefix, ...args);
     } else {
-      console[level]('[TAB-X]', timestamp(), ...args);
+      console[level]('[CLAUDE]', timestamp(), ...args);
     }
   };
 };

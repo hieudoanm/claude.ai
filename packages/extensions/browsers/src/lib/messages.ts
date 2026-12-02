@@ -19,4 +19,5 @@ export interface UsageResponse {
   enabled: boolean;
   data: UsageData | null;
   error: boolean;
+  detail?: string;
 }

@@ -90,8 +90,9 @@ const renderUsage = (response: UsageResponse | null): void => {
   if (response.error || !response.data) {
     const hint = document.createElement('p');
     hint.className = 'hint';
-    hint.textContent =
-      'Usage unavailable — make sure you are signed in to claude.ai.';
+    hint.textContent = response.detail
+      ? `Usage unavailable — ${response.detail}`
+      : 'Usage unavailable — make sure you are signed in to claude.ai.';
     summaryEl.appendChild(hint);
     return;
   }

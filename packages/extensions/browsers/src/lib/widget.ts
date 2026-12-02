@@ -4,7 +4,11 @@ export const WIDGET_HOST_ID = 'claude-usage-widget';
 export const REFRESH_EVENT = 'claude-usage:refresh';
 
 export interface UsageWidget {
-  setUsage(data: UsageData | null, error?: boolean): void;
+  setUsage(
+    data: UsageData | null,
+    error?: boolean,
+    detail?: string | null
+  ): void;
   setExpanded(expanded: boolean): void;
   destroy(): void;
 }
@@ -116,6 +120,7 @@ export const mountUsageWidget = (doc: Document = document): UsageWidget => {
 
   let data: UsageData | null = null;
   let error = false;
+  let detail: string | null = null;
   let expanded = false;
 
   const renderPill = (): void => {
@@ -141,6 +146,9 @@ export const mountUsageWidget = (doc: Document = document): UsageWidget => {
             : 'Loading usage…'
         )
       );
+      if (error && detail) {
+        panel.appendChild(el(doc, 'p', 'row-reset', detail));
+      }
     } else {
       for (const w of data.windows) {
         const row = el(doc, 'div', 'row');
@@ -195,9 +203,10 @@ export const mountUsageWidget = (doc: Document = document): UsageWidget => {
   render();
 
   return {
-    setUsage(next, hasError = false) {
+    setUsage(next, hasError = false, nextDetail: string | null = null) {
       data = next;
       error = hasError;
+      detail = nextDetail;
       render();
     },
     setExpanded(next) {

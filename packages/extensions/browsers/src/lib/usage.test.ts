@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { fetchUsage, parseUsage, parseUtilization } from './usage';
+import {
+  fetchUsage,
+  fetchUsageResult,
+  parseUsage,
+  parseUtilization,
+} from './usage';
 import type { FetchLike } from './usage';
 
 const jsonResponse = (body: unknown, ok = true) =>
@@ -19,11 +24,16 @@ describe('parseUtilization', () => {
     expect(parseUtilization(1)).toBe(100);
   });
 
+  it('accepts numeric strings', () => {
+    expect(parseUtilization('42')).toBe(42);
+    expect(parseUtilization('0.5')).toBe(50);
+  });
+
   it('rejects invalid values', () => {
     expect(parseUtilization(-1)).toBeNull();
     expect(parseUtilization(NaN)).toBeNull();
     expect(parseUtilization(Infinity)).toBeNull();
-    expect(parseUtilization('42')).toBeNull();
+    expect(parseUtilization('high')).toBeNull();
     expect(parseUtilization(null)).toBeNull();
   });
 });
@@ -59,6 +69,24 @@ describe('parseUsage', () => {
     expect(parseUsage(null)).toEqual([]);
     expect(parseUsage([])).toEqual([]);
     expect(parseUsage('nope')).toEqual([]);
+  });
+
+  it('unwraps envelope payloads', () => {
+    const windows = parseUsage({
+      data: { five_hour: { utilization: 10 } },
+    });
+    expect(windows).toHaveLength(1);
+    expect(windows[0].id).toBe('five_hour');
+  });
+
+  it('accepts alternate utilization and reset field names', () => {
+    const windows = parseUsage({
+      seven_day: { percent: 55, reset_at: '2026-12-08T00:00:00Z' },
+    });
+    expect(windows[0]).toMatchObject({
+      percent: 55,
+      resetsAt: '2026-12-08T00:00:00Z',
+    });
   });
 });
 
@@ -111,10 +139,103 @@ describe('fetchUsage', () => {
     expect(await fetchUsage(fetchImpl)).toBeNull();
   });
 
-  it('propagates fetch errors to the caller', async () => {
+  it('returns null when fetch rejects', async () => {
     const fetchImpl: FetchLike = vi
       .fn()
       .mockRejectedValue(new Error('offline'));
-    await expect(fetchUsage(fetchImpl)).rejects.toThrow('offline');
+    await expect(fetchUsage(fetchImpl)).resolves.toBeNull();
+  });
+});
+
+describe('fetchUsageResult', () => {
+  it('reports the failing stage and HTTP status', async () => {
+    const fetchImpl: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? Promise.resolve({
+            ok: false,
+            status: 401,
+            json: () => Promise.resolve({}),
+          })
+        : jsonResponse({});
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.data).toBeNull();
+    expect(result.error).toMatchObject({
+      stage: 'organizations',
+      status: 401,
+    });
+    expect(result.error?.message).toContain('401');
+  });
+
+  it('reports when no organization id can be extracted', async () => {
+    const fetchImpl: FetchLike = () => jsonResponse({ data: [] });
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.error?.stage).toBe('organization-id');
+  });
+
+  it('reports usage endpoint failures', async () => {
+    const fetchImpl: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? jsonResponse([{ uuid: 'org-1' }])
+        : Promise.resolve({
+            ok: false,
+            status: 403,
+            json: () => Promise.resolve({}),
+          });
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.error).toMatchObject({ stage: 'usage', status: 403 });
+    expect(result.error?.message).toContain('/api/organizations/org-1/usage');
+  });
+
+  it('reports unrecognised usage payloads', async () => {
+    const fetchImpl: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? jsonResponse([{ uuid: 'o' }])
+        : jsonResponse({ five_hour: null, tangelo: null });
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.error?.stage).toBe('parse');
+  });
+
+  it('returns data on success', async () => {
+    const fetchImpl: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? jsonResponse([{ uuid: 'o' }])
+        : jsonResponse({ five_hour: { utilization: '25' } });
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.error).toBeNull();
+    expect(result.data?.windows[0].percent).toBe(25);
+  });
+
+  it('falls back to the next org when the first has no recognised windows', async () => {
+    const fetchImpl: FetchLike = (input) => {
+      if (input === '/api/organizations') {
+        return jsonResponse([{ uuid: 'org-a' }, { uuid: 'org-b' }]);
+      }
+      if (input === '/api/organizations/org-a/usage') {
+        return jsonResponse({ unexpected: true });
+      }
+      return jsonResponse({ five_hour: { utilization: 40 } });
+    };
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.error).toBeNull();
+    expect(result.data?.windows[0]).toMatchObject({
+      id: 'five_hour',
+      percent: 40,
+    });
+  });
+
+  it('includes payload shape in the parse error message', async () => {
+    const fetchImpl: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? jsonResponse([{ uuid: 'o' }])
+        : jsonResponse({ something_new: true });
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.error?.stage).toBe('parse');
+    expect(result.error?.message).toContain('something_new');
   });
 });

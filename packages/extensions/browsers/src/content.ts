@@ -1,0 +1,119 @@
+import { createLogger } from './utils/log';
+import {
+  ENABLED_KEY,
+  GET_USAGE_ACTION,
+  REFRESH_USAGE_ACTION,
+} from './lib/messages';
+import type { UsageData, UsageResponse } from './lib/messages';
+import { isClaudeUrl } from './lib/pages';
+import { fetchUsage } from './lib/usage';
+import { mountUsageWidget, REFRESH_EVENT } from './lib/widget';
+import type { UsageWidget } from './lib/widget';
+
+const log = createLogger('usage');
+
+const GUARD = 'data-claude-usage';
+const REFRESH_MS = 5 * 60 * 1000;
+const STALE_MS = 60 * 1000;
+
+let widget: UsageWidget | null = null;
+let latest: UsageData | null = null;
+let hasError = false;
+let enabled = true;
+let lastFetchAt = 0;
+
+const response = (): UsageResponse => ({
+  enabled,
+  data: latest,
+  error: hasError,
+});
+
+const refresh = async (force = false): Promise<void> => {
+  if (!enabled || (!force && Date.now() - lastFetchAt < STALE_MS)) {
+    return;
+  }
+  try {
+    const data = await fetchUsage();
+    lastFetchAt = Date.now();
+    if (data) {
+      latest = data;
+      hasError = false;
+    } else {
+      hasError = true;
+    }
+  } catch (err) {
+    log.warn('usage fetch failed', err);
+    hasError = true;
+  }
+  widget?.setUsage(latest, hasError);
+};
+
+const mount = (): void => {
+  if (widget || !enabled) return;
+  widget = mountUsageWidget(document);
+  widget.setUsage(latest, hasError);
+  void refresh(true);
+};
+
+const unmount = (): void => {
+  widget?.destroy();
+  widget = null;
+};
+
+const onMessage = (
+  message: { action?: string },
+  _sender: chrome.runtime.MessageSender,
+  sendResponse: (response: UsageResponse | { ok: boolean }) => void
+): boolean => {
+  if (message?.action === GET_USAGE_ACTION) {
+    sendResponse(response());
+    return false;
+  }
+  if (message?.action === REFRESH_USAGE_ACTION) {
+    void refresh(true).then(() => sendResponse({ ok: true }));
+    return true;
+  }
+  return false;
+};
+
+const onStorageChanged = (
+  changes: Record<string, unknown>,
+  area: string
+): void => {
+  if (area !== 'sync' || !(ENABLED_KEY in changes)) return;
+  enabled = changes[ENABLED_KEY] !== false;
+  if (enabled) {
+    mount();
+  } else {
+    unmount();
+  }
+};
+
+const onVisibilityChange = (): void => {
+  if (document.visibilityState === 'visible') void refresh();
+};
+
+const onRefreshEvent = (): void => {
+  void refresh(true);
+};
+
+export const init = (): void => {
+  if (!isClaudeUrl(window.location.href)) return;
+  if (document.documentElement.hasAttribute(GUARD)) return;
+  document.documentElement.setAttribute(GUARD, '1');
+
+  void chrome.storage.sync.get(ENABLED_KEY).then((stored) => {
+    enabled = stored[ENABLED_KEY] !== false;
+    mount();
+  });
+
+  setInterval(() => void refresh(), REFRESH_MS);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  document.addEventListener(REFRESH_EVENT, onRefreshEvent);
+  chrome.storage.onChanged.addListener(onStorageChanged);
+  chrome.runtime.onMessage.addListener(onMessage);
+};
+
+if (typeof chrome !== 'undefined' && chrome?.runtime?.onMessage) {
+  init();
+}

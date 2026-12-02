@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes: claudeai --default;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'claudeai';
+  default: true;
+  prefersdark: false;
+  color-scheme: 'light';
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(98% 0.001 60);
+  --color-base-300: oklch(95% 0.002 60);
+  --color-base-content: oklch(22% 0.01 55);
+  --color-primary: #d97757;
+  --color-primary-content: #ffffff;
+  --color-secondary: #9a3412;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b45309;
+  --color-accent-content: #ffffff;
+  --color-neutral: oklch(14% 0.005 55);
+  --color-neutral-content: oklch(92% 0.004 60);
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'claudeai-dark';
+  default: false;
+  prefersdark: false;
+  color-scheme: 'dark';
+  --color-base-100: #16120f;
+  --color-base-200: #221b17;
+  --color-base-300: #3a2f28;
+  --color-base-content: #f3ede8;
+  --color-primary: #e8956d;
+  --color-primary-content: #1c120c;
+  --color-secondary: #f0b27a;
+  --color-secondary-content: #2a1608;
+  --color-accent: #fbbf24;
+  --color-accent-content: #2a1608;
+  --color-neutral: oklch(14% 0.005 55);
+  --color-neutral-content: oklch(92% 0.004 60);
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* theme toggle icons: moon shows in light mode, sun in dark mode */
+[data-theme='claudeai-dark'] .theme-icon-moon,
+[data-theme='claudeai'] .theme-icon-sun {
+  display: none;
+}
+
+/* ---------- outline buttons: soften so they don't overpower ---------- */
+
+.btn-outline {
+  border-color: color-mix(in oklab, currentColor 30%, transparent);
+  color: color-mix(in oklab, currentColor 80%, transparent);
+}
+
+.btn-outline:hover {
+  border-color: color-mix(in oklab, currentColor 50%, transparent);
+  background-color: color-mix(in oklab, currentColor 8%, transparent);
+}

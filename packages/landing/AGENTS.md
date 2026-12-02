@@ -1,0 +1,52 @@
+# AGENTS.md — packages/landing
+
+Next.js 16 (App Router) static-export landing page + Tailwind CSS v4 + DaisyUI
+5, deployed to GitHub Pages at `https://hieudoanm.github.io/claude.ai/`
+(project site — `basePath: "/claude.ai"`, `assetPrefix` likewise in
+production).
+
+## Commands
+
+```bash
+pnpm install
+pnpm run dev      # dev server (basePath applies)
+pnpm run build    # static export → out/ (uploaded to Pages by CI)
+pnpm run lint
+pnpm run typecheck
+```
+
+## Structure
+
+- `src/app/layout.tsx` — metadata, fonts, and the global `Navbar`/`Footer` (all
+  content passed as props).
+- `src/app/page.tsx` — page content as data passed to the shared components.
+- `src/app/downloads/page.tsx` — extension download links (release assets).
+- `src/components/molecules/` — shared components (`Navbar`, `Hero`, `Features`,
+  `CTA`, `Footer`, `SectionHead`, `Terminal`, `ThemeToggle`). These files are
+  **byte-identical across all `hieudoanm/*/packages/landing` repos** (only the
+  theme names in `ThemeToggle` differ per repo) — do not fork them; pass
+  content via props instead.
+- `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI `claudeai`
+  light/dark themes.
+- `public/` — `favicon.ico`, `favicon.svg`, `logo.*`, `og.png`/`og.svg`,
+  `robots.txt`, `llms.txt`, `humans.txt`, served under `/claude.ai/` in
+  production.
+
+## Conventions
+
+- Keep `output: "export"` in `next.config.ts` — the site must build to static
+  HTML in `out/`; no server features or API routes.
+- `basePath`/`assetPrefix` are `/claude.ai` in production builds;
+  `next/link` and metadata handle it automatically, raw `<img src>` paths must
+  include it (see the `LOGO` constant in `layout.tsx`).
+- Theme is light/dark via `data-theme="instagram"`/`"instagram-dark"` on
+  `<html>`; the init script in `layout.tsx` must stay in sync with
+  `ThemeToggle`'s storage key (`claudeai-theme`) and theme names.
+- Fonts: Inter via `next/font`; mono stack for terminal/code only.
+- Design follows the "AI unslop" rules: no filler badges, monospace only for
+  code/commands, real-looking output in demos.
+- Raster assets (`logo.png`, `og.png`, `favicon.ico`) are rendered from the SVG
+  sources with `rsvg-convert`/`magick` — regenerate them when the SVGs change.
+- The extension lives in `packages/extensions/browsers`; release asset names on
+  the downloads page (`claude-usage-v{2,3}.{zip,xpi,crx}`) must match
+  what the extension packaging produces.

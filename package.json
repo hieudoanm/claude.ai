@@ -1,0 +1,39 @@
+{
+  "name": "@claudeai/workspace",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Claude tools: browser extension showing Claude plan usage",
+  "license": "MIT",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "typecheck": "turbo run typecheck",
+    "format": "turbo run format",
+    "format:check": "turbo run format:check",
+    "extension:build": "pnpm --filter @claudeai/browser build",
+    "extension:package": "pnpm --filter @claudeai/browser package",
+    "prepare": "husky || true",
+    "landing:build": "pnpm --filter @claudeai/landing build",
+    "landing:dev": "pnpm --filter @claudeai/landing dev"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "turbo": "2.11.13"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write"
+  }
+}

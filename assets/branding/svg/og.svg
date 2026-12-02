@@ -12,13 +12,9 @@
   <rect width="1280" height="640" fill="url(#bg)"/>
   <g transform="translate(96,170) scale(0.72)">
     <rect x="14" y="14" width="392" height="392" rx="88" fill="url(#mark)"/>
-    <g fill="#FFF4EA">
-      <rect x="196" y="92" width="28" height="236" rx="14"/>
-      <rect x="92" y="196" width="236" height="28" rx="14"/>
-      <rect x="131" y="131" width="28" height="158" rx="14" transform="rotate(45 145 210)"/>
-      <rect x="131" y="131" width="28" height="158" rx="14" transform="rotate(-45 145 210)"/>
-    </g>
-    <circle cx="316" cy="118" r="26" fill="#FFE3C7"/>
+    <text x="210" y="278" text-anchor="middle"
+          font-family="Helvetica, Arial, sans-serif"
+          font-size="190" font-weight="800" letter-spacing="-6" fill="#FFF4EA">AI</text>
   </g>
   <text x="470" y="300" font-family="ui-monospace, Menlo, monospace" font-size="72" font-weight="700" fill="#F5EDE6" letter-spacing="2">claude.ai tools</text>
   <text x="474" y="368" font-family="ui-monospace, Menlo, monospace" font-size="34" fill="#C9A88F">usage widget browser extension</text>

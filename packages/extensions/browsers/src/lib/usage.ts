@@ -14,6 +14,8 @@ export interface UsageError {
 export interface UsageResult {
   data: UsageData | null;
   error: UsageError | null;
+  /** Informational message when the API answered but has no usage data. */
+  notice?: string | null;
 }
 
 interface WindowDef {
@@ -37,7 +39,12 @@ const usageEndpoint = (orgId: string): string =>
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
-const orgIdsFrom = (payload: unknown): string[] => {
+interface OrgCandidate {
+  id: string;
+  capabilities: string[];
+}
+
+const orgEntriesFrom = (payload: unknown): OrgCandidate[] => {
   const list = Array.isArray(payload)
     ? payload
     : isRecord(payload) && Array.isArray(payload.data)
@@ -45,17 +52,47 @@ const orgIdsFrom = (payload: unknown): string[] => {
       : isRecord(payload) && Array.isArray(payload.organizations)
         ? payload.organizations
         : [];
-  const ids: string[] = [];
+  const entries: OrgCandidate[] = [];
   for (const item of list) {
     if (!isRecord(item)) continue;
     const id = item.uuid ?? item.organization_uuid ?? item.id;
-    if (typeof id === 'number' && Number.isFinite(id)) {
-      ids.push(String(id));
-    } else if (typeof id === 'string' && id.length > 0) {
-      ids.push(id);
-    }
+    const idStr =
+      typeof id === 'number' && Number.isFinite(id)
+        ? String(id)
+        : typeof id === 'string' && id.length > 0
+          ? id
+          : null;
+    if (!idStr) continue;
+    const capabilities = Array.isArray(item.capabilities)
+      ? item.capabilities.filter((c): c is string => typeof c === 'string')
+      : [];
+    entries.push({ id: idStr, capabilities });
   }
-  return ids;
+  return entries;
+};
+
+const ACTIVE_ORG_COOKIE = 'lastActiveOrg';
+
+const cookieValue = (name: string): string | null => {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
+  return match ? decodeURIComponent(match[1]) : null;
+};
+
+/**
+ * Order org candidates so the claude.ai "chat" org is queried first —
+ * API-console orgs return an all-null usage template instead of real data.
+ * Falls back to the `lastActiveOrg` cookie, then declaration order.
+ */
+const orgCandidatesFrom = (payload: unknown): OrgCandidate[] => {
+  const entries = orgEntriesFrom(payload);
+  const activeOrg = cookieValue(ACTIVE_ORG_COOKIE);
+  const rank = (entry: OrgCandidate): number => {
+    if (entry.capabilities.includes('chat')) return 0;
+    if (activeOrg && entry.id === activeOrg) return 1;
+    return 2;
+  };
+  return [...entries].sort((a, b) => rank(a) - rank(b));
 };
 
 /**
@@ -128,6 +165,16 @@ export const parseUsage = (payload: unknown): UsageWindow[] => {
   return windows;
 };
 
+/** True when the payload carries the known window keys (values may be null). */
+const hasWindowSchema = (payload: unknown): boolean => {
+  if (!isRecord(payload)) return false;
+  if (WINDOW_DEFS.some((def) => def.key in payload)) return true;
+  return ENVELOPE_KEYS.some((key) => {
+    const inner = payload[key];
+    return isRecord(inner) && WINDOW_DEFS.some((def) => def.key in inner);
+  });
+};
+
 /** Compact description of an unrecognised payload for diagnostics. */
 const shapeSummary = (payload: unknown): string => {
   if (Array.isArray(payload)) return `array[${payload.length}]`;
@@ -185,16 +232,19 @@ export const fetchUsageResult = async (
   } catch {
     return fail('organizations', 'organizations response was not JSON');
   }
-  const orgIds = orgIdsFrom(orgPayload);
-  if (orgIds.length === 0) {
-    return fail('organization-id', 'no organization found in response');
+  const orgCandidates = orgCandidatesFrom(orgPayload);
+  if (orgCandidates.length === 0) {
+    return fail(
+      'organization-id',
+      `no organization found in response (${shapeSummary(orgPayload)})`
+    );
   }
 
   // Try each organization — accounts with multiple orgs may have usage
   // enabled on a different org than the first one listed.
   let lastFetchError: UsageResult | null = null;
   let lastPayload: unknown = null;
-  for (const orgId of orgIds) {
+  for (const { id: orgId } of orgCandidates) {
     const endpoint = usageEndpoint(orgId);
     let usageResponse: Awaited<ReturnType<FetchLike>>;
     try {
@@ -227,9 +277,23 @@ export const fetchUsageResult = async (
   }
 
   if (lastFetchError) return lastFetchError;
+  // The API answered with the standard window schema but every window is
+  // null — the account has no tracked usage (e.g. free plan). Surface that
+  // as an informational notice rather than a parse error.
+  if (hasWindowSchema(lastPayload)) {
+    return {
+      data: null,
+      error: null,
+      notice:
+        'Usage stats are not available for this account — they may only be reported on paid plans.',
+    };
+  }
+  const orgSummary = orgCandidates
+    .map((c) => `${c.capabilities.join('+') || 'no-caps'}`)
+    .join(', ');
   return fail(
     'parse',
-    `usage response had no recognised windows (${shapeSummary(lastPayload)})`
+    `usage response had no recognised windows (${shapeSummary(lastPayload)}; orgs tried: ${orgCandidates.length} [${orgSummary}])`
   );
 };
 

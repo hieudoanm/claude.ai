@@ -20,4 +20,5 @@ export interface UsageResponse {
   data: UsageData | null;
   error: boolean;
   detail?: string;
+  notice?: string;
 }

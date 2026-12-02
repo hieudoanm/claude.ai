@@ -87,6 +87,13 @@ const renderUsage = (response: UsageResponse | null): void => {
     summaryEl.appendChild(hint);
     return;
   }
+  if (response.notice) {
+    const hint = document.createElement('p');
+    hint.className = 'hint';
+    hint.textContent = response.notice;
+    summaryEl.appendChild(hint);
+    return;
+  }
   if (response.error || !response.data) {
     const hint = document.createElement('p');
     hint.className = 'hint';

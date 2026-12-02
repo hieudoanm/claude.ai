@@ -192,10 +192,22 @@ describe('fetchUsageResult', () => {
     const fetchImpl: FetchLike = (input) =>
       input === '/api/organizations'
         ? jsonResponse([{ uuid: 'o' }])
-        : jsonResponse({ five_hour: null, tangelo: null });
+        : jsonResponse({ something_new: true });
 
     const result = await fetchUsageResult(fetchImpl);
     expect(result.error?.stage).toBe('parse');
+  });
+
+  it('returns a notice when all windows are null', async () => {
+    const fetchImpl: FetchLike = (input) =>
+      input === '/api/organizations'
+        ? jsonResponse([{ uuid: 'o' }])
+        : jsonResponse({ five_hour: null, seven_day: null });
+
+    const result = await fetchUsageResult(fetchImpl);
+    expect(result.data).toBeNull();
+    expect(result.error).toBeNull();
+    expect(result.notice).toContain('not available');
   });
 
   it('returns data on success', async () => {

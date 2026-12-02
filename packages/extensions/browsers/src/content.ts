@@ -20,6 +20,7 @@ let widget: UsageWidget | null = null;
 let latest: UsageData | null = null;
 let hasError = false;
 let errorDetail: string | null = null;
+let noticeMsg: string | null = null;
 let enabled = true;
 let lastFetchAt = 0;
 
@@ -28,6 +29,7 @@ const response = (): UsageResponse => ({
   data: latest,
   error: hasError,
   detail: errorDetail ?? undefined,
+  notice: noticeMsg ?? undefined,
 });
 
 const refresh = async (force = false): Promise<void> => {
@@ -35,29 +37,37 @@ const refresh = async (force = false): Promise<void> => {
     return;
   }
   try {
-    const { data, error } = await fetchUsageResult();
+    const { data, error, notice } = await fetchUsageResult();
     lastFetchAt = Date.now();
     if (data) {
       latest = data;
       hasError = false;
       errorDetail = null;
+      noticeMsg = null;
+    } else if (notice) {
+      latest = null;
+      hasError = false;
+      errorDetail = null;
+      noticeMsg = notice;
     } else {
       hasError = true;
       errorDetail = error?.message ?? null;
+      noticeMsg = null;
       log.warn('usage fetch failed', error);
     }
   } catch (err) {
     log.warn('usage fetch failed', err);
     hasError = true;
     errorDetail = String(err);
+    noticeMsg = null;
   }
-  widget?.setUsage(latest, hasError, errorDetail);
+  widget?.setUsage(latest, hasError, errorDetail, noticeMsg);
 };
 
 const mount = (): void => {
   if (widget || !enabled) return;
   widget = mountUsageWidget(document);
-  widget.setUsage(latest, hasError, errorDetail);
+  widget.setUsage(latest, hasError, errorDetail, noticeMsg);
   void refresh(true);
 };
 

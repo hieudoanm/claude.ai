@@ -7,7 +7,8 @@ export interface UsageWidget {
   setUsage(
     data: UsageData | null,
     error?: boolean,
-    detail?: string | null
+    detail?: string | null,
+    notice?: string | null
   ): void;
   setExpanded(expanded: boolean): void;
   destroy(): void;
@@ -121,16 +122,19 @@ export const mountUsageWidget = (doc: Document = document): UsageWidget => {
   let data: UsageData | null = null;
   let error = false;
   let detail: string | null = null;
+  let notice: string | null = null;
   let expanded = false;
 
   const renderPill = (): void => {
-    pill.classList.toggle('loading', !data && !error);
+    pill.classList.toggle('loading', !data && !error && !notice);
     pill.classList.toggle('error', error);
     pillText.textContent = error
       ? 'Claude usage ?'
       : data
         ? `Claude · ${pillSummary(data)}`
-        : 'Claude …';
+        : notice
+          ? 'Claude · n/a'
+          : 'Claude …';
   };
 
   const renderPanel = (): void => {
@@ -143,7 +147,7 @@ export const mountUsageWidget = (doc: Document = document): UsageWidget => {
           undefined,
           error
             ? 'Usage unavailable — make sure you are signed in to claude.ai.'
-            : 'Loading usage…'
+            : (notice ?? 'Loading usage…')
         )
       );
       if (error && detail) {
@@ -203,10 +207,16 @@ export const mountUsageWidget = (doc: Document = document): UsageWidget => {
   render();
 
   return {
-    setUsage(next, hasError = false, nextDetail: string | null = null) {
+    setUsage(
+      next,
+      hasError = false,
+      nextDetail: string | null = null,
+      nextNotice: string | null = null
+    ) {
       data = next;
       error = hasError;
       detail = nextDetail;
+      notice = nextNotice;
       render();
     },
     setExpanded(next) {

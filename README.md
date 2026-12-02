@@ -1,5 +1,7 @@
 # claude.ai tools
 
+[![CI](https://github.com/hieudoanm/claude.ai/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/claude.ai/actions/workflows/ci.yaml)
+
 Browser extension for [claude.ai](https://claude.ai) that shows your Claude
 plan usage (5-hour session and weekly windows) in a floating widget.
 

@@ -39,7 +39,7 @@ pnpm run typecheck
 - `basePath`/`assetPrefix` are `/claude.ai` in production builds;
   `next/link` and metadata handle it automatically, raw `<img src>` paths must
   include it (see the `LOGO` constant in `layout.tsx`).
-- Theme is light/dark via `data-theme="instagram"`/`"instagram-dark"` on
+- Theme is light/dark via `data-theme="claudeai"`/`"claudeai-dark"` on
   `<html>`; the init script in `layout.tsx` must stay in sync with
   `ThemeToggle`'s storage key (`claudeai-theme`) and theme names.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
@@ -50,3 +50,8 @@ pnpm run typecheck
 - The extension lives in `packages/extensions/browsers`; release asset names on
   the downloads page (`claude-usage-v{2,3}.{zip,xpi,crx}`) must match
   what the extension packaging produces.
+
+## Validation
+
+`pnpm run lint` + `pnpm run typecheck` + `pnpm run build` (static export must produce `out/`).
+

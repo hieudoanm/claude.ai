@@ -3,6 +3,14 @@
 Claude usage browser extension. TypeScript, Manifest V3 (Chromium) + V2
 (Firefox) from one source, webpack dual build, vitest.
 
+## Structure
+
+- `src/` — content script, background worker, popup; shared logic in `lib/`
+  (`usage.ts` API chain, `widget.ts` shadow-DOM widget, `messages.ts`
+  action constants)
+- `dist/v2` + `dist/v3` — built extension bundles (webpack)
+- `download/` — packaged `claude-usage-v{2,3}.{zip,xpi,crx}` artifacts
+
 ## Commands
 
 ```bash
@@ -30,5 +38,8 @@ make zip|xpi|crx      # package artifacts into download/
   script mounts/unmounts the widget on `storage.onChanged`.
 - The widget refreshes every 5 minutes, on tab visibility change, on the
   in-widget refresh button (`REFRESH_EVENT`), and on popup `REFRESH_USAGE_ACTION`.
-- Keep `pnpm lint:check`, `pnpm typecheck`, and `pnpm test` clean before
-  committing; `pnpm build` runs prettier --write via prebuild.
+
+## Validation
+
+`pnpm lint:check`, `pnpm typecheck`, and `pnpm test` clean before committing;
+`pnpm build` runs prettier --write via prebuild.

@@ -1,4 +1,4 @@
-.PHONY: lint build zip xpi crx clean
+.PHONY: lint package build zip xpi crx clean
 
 EXTENSION_NAME := claude-usage
 SOURCE_DIR_V2 := ./dist/v2
@@ -21,6 +21,10 @@ endif
 lint:
 	pnpm web-ext lint --source-dir $(SOURCE_DIR_V2)
 	pnpm web-ext lint --source-dir $(SOURCE_DIR_V3)
+
+package:
+	pnpm build
+	$(MAKE) build
 
 build: zip xpi crx
 	cp README.md $(ARTIFACTS_DIR)/README.md

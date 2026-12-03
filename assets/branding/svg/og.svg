@@ -5,8 +5,8 @@
       <stop offset="100%" stop-color="#241812"/>
     </linearGradient>
     <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E8834A"/>
-      <stop offset="100%" stop-color="#A84E32"/>
+      <stop offset="0%" stop-color="#F39A62"/>
+      <stop offset="100%" stop-color="#F39A62"/>
     </linearGradient>
   </defs>
   <rect width="1280" height="640" fill="url(#bg)"/>
@@ -14,11 +14,11 @@
     <rect x="14" y="14" width="392" height="392" rx="88" fill="url(#mark)"/>
     <text x="210" y="278" text-anchor="middle"
           font-family="Helvetica, Arial, sans-serif"
-          font-size="190" font-weight="800" letter-spacing="-6" fill="#FFF4EA">AI</text>
+          font-size="190" font-weight="800" letter-spacing="-6" fill="#E6E8ED">AI</text>
   </g>
   <text x="470" y="300" font-family="ui-monospace, Menlo, monospace" font-size="72" font-weight="700" fill="#F5EDE6" letter-spacing="2">claude.ai tools</text>
   <text x="474" y="368" font-family="ui-monospace, Menlo, monospace" font-size="34" fill="#C9A88F">usage widget browser extension</text>
   <text x="474" y="430" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#8F7364">5-hour session · weekly window · live on claude.ai</text>
-  <rect x="474" y="500" width="330" height="64" rx="12" fill="none" stroke="#E8834A" stroke-width="3"/>
-  <text x="506" y="541" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#E8834A">hieudoanm.github.io/claude.ai</text>
+  <rect x="474" y="500" width="330" height="64" rx="12" fill="none" stroke="#F39A62" stroke-width="3"/>
+  <text x="506" y="541" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#F39A62">hieudoanm.github.io/claude.ai</text>
 </svg>

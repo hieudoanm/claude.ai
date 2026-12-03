@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
 @plugin 'daisyui' {
-  themes: claudeai --default;
+  themes: claudeai-dark --default, claudeai-light;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'claudeai';
-  default: true;
+  name: 'claudeai-light';
+  default: false;
   prefersdark: false;
   color-scheme: 'light';
   --color-base-100: oklch(100% 0 0);
@@ -41,21 +41,21 @@
 
 @plugin 'daisyui/theme' {
   name: 'claudeai-dark';
-  default: false;
-  prefersdark: false;
+  default: true;
+  prefersdark: true;
   color-scheme: 'dark';
-  --color-base-100: #16120f;
-  --color-base-200: #221b17;
-  --color-base-300: #3a2f28;
-  --color-base-content: #f3ede8;
+  --color-base-100: #121212;
+  --color-base-200: #181818;
+  --color-base-300: #282828;
+  --color-base-content: #ffffff;
   --color-primary: #e8956d;
   --color-primary-content: #1c120c;
   --color-secondary: #f0b27a;
   --color-secondary-content: #2a1608;
   --color-accent: #fbbf24;
   --color-accent-content: #2a1608;
-  --color-neutral: oklch(14% 0.005 55);
-  --color-neutral-content: oklch(92% 0.004 60);
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
   --color-success: oklch(76% 0.177 163.223);
@@ -76,7 +76,7 @@
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
 [data-theme='claudeai-dark'] .theme-icon-moon,
-[data-theme='claudeai'] .theme-icon-sun {
+[data-theme='claudeai-light'] .theme-icon-sun {
   display: none;
 }
 

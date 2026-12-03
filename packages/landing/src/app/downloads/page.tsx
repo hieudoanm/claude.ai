@@ -64,7 +64,7 @@ const Downloads: FC = () => (
           <h1 className="m-0 text-4xl leading-tight tracking-normal text-balance">
             Download Claude Usage Widget
           </h1>
-          <p className="mt-3 text-lg text-gray-500">
+          <p className="mt-3 text-lg text-base-content/60">
             A free, open-source browser extension that shows your Claude plan
             usage — the 5-hour session window and the weekly allowance — in a
             floating widget on claude.ai.

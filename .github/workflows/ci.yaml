@@ -102,7 +102,7 @@ jobs:
           done
           src="packages/extensions/browsers/download/claude-usage-safari.zip"
           [ -f "$src" ] && cp "$src" "release/claude-usage-safari.zip"
-          ls -la release/"
+          ls -la release/
 
       - name: Upload extension build
         uses: actions/upload-artifact@v7.0.2

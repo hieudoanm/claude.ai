@@ -1,6 +1,6 @@
 # claude.ai tools
 
-[![CI](https://github.com/hieudoanm/claude.ai/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/claude.ai/actions/workflows/ci.yaml)
+[![CI](https://github.com/hieudoanm/claude.ai/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/claude.ai/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Browser extension for [claude.ai](https://claude.ai) that shows your Claude
 plan usage (5-hour session and weekly windows) in a floating widget.
@@ -9,9 +9,10 @@ plan usage (5-hour session and weekly windows) in a floating widget.
 
 ```text
 claude.ai/
-└── packages/
-    └── extensions/
-        └── browsers/  # Browser extension (MV2 + MV3) — usage widget on claude.ai
+├── packages/
+│   ├── extensions/
+│   │   └── browsers/  # Browser extension (MV2 + MV3) — usage widget on claude.ai
+│   └── landing/       # @claudeai/landing — Next.js static site → GitHub Pages
 ```
 
 ## Getting started
@@ -35,3 +36,7 @@ pnpm build
 ```
 
 Per-package conventions live in each package's `AGENTS.md`.
+
+## License
+
+[MIT](LICENSE)

@@ -11,6 +11,11 @@ const sitemap = (): MetadataRoute.Sitemap => [
     changeFrequency: 'monthly',
     priority: 0.8,
   },
+  {
+    url: `${SITE_URL}docs/`,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  },
 ];
 
 export default sitemap;

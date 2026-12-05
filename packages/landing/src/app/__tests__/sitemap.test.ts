@@ -5,20 +5,23 @@ import sitemap from '../sitemap';
 const SITE_URL = 'https://hieudoanm.github.io/companion.claude.ai/';
 
 describe('sitemap', () => {
-  it('lists the home and downloads routes', () => {
+  it('lists the home, downloads and docs routes', () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(2);
+    expect(entries).toHaveLength(3);
     expect(entries.map((e) => e.url)).toEqual([
       `${SITE_URL}`,
       `${SITE_URL}downloads/`,
+      `${SITE_URL}docs/`,
     ]);
   });
 
-  it('assigns priorities to both routes', () => {
-    const [home, downloads] = sitemap();
+  it('assigns priorities to all routes', () => {
+    const [home, downloads, docs] = sitemap();
     expect(home.priority).toBe(1);
     expect(downloads.priority).toBe(0.8);
+    expect(docs.priority).toBe(0.6);
     expect(home.changeFrequency).toBe('weekly');
     expect(downloads.changeFrequency).toBe('monthly');
+    expect(docs.changeFrequency).toBe('monthly');
   });
 });

@@ -18,7 +18,10 @@ const LOGO =
     ? '/companion.claude.ai/logo.svg'
     : '/logo.svg';
 
-const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
+const NAV_LINKS = [
+  { label: 'Docs', href: '/docs/' },
+  { label: 'Downloads', href: '/downloads/' },
+];
 
 const DESCRIPTION =
   'Claude Usage Widget — a free, open-source browser extension that shows your Claude plan usage (5-hour session and weekly windows) in a floating widget on claude.ai. Manifest V2 and V3 builds for Chromium and Firefox.';

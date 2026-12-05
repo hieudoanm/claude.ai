@@ -1,11 +1,11 @@
-# AGENTS.md — claude.ai
+# AGENTS.md — companion.claude.ai
 
 Browser extension for Claude plan usage tracking.
 
 ## Structure
 
 ```text
-claude.ai/
+companion.claude.ai/
 ├── packages/
 │   ├── extensions/
 │   │   └── browsers/  # Browser extension (MV2 + MV3) — usage widget on claude.ai

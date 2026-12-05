@@ -6,7 +6,7 @@
   <circle cx="84" cy="40" r="8" fill="#febc2e"/>
   <circle cx="112" cy="40" r="8" fill="#28c840"/>
   <text x="640" y="47" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Consolas, monospace" font-size="17" fill="#8a8a8a">claude.ai tools — zsh</text>
-  <text x="44" y="126"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">curl -fsSL https://hieudoanm.github.io/claude.ai/install.sh | bash</tspan></text>
+  <text x="44" y="126"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">curl -fsSL https://hieudoanm.github.io/companion.claude.ai/install.sh | bash</tspan></text>
   <text x="44" y="158" fill="#9ca3af">[INFO ] downloading claude-usage-v3.zip …</text>
   <text x="44" y="190" fill="#7dd3a8">[ OK  ] unpacked to ~/.local/share/claude.ai/chrome-extension</text>
   <text x="44" y="222"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5"># chrome://extensions → Load unpacked</tspan></text>

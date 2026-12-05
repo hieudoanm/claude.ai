@@ -1,10 +1,11 @@
 # @claudeai/landing
 
-Static landing site for [claude.ai](https://hieudoanm.github.io/claude.ai/) —
-promotes the Claude Usage Widget browser extension and hosts the downloads page.
+Static landing site for
+[claude.ai](https://hieudoanm.github.io/companion.claude.ai/) — promotes the
+Claude Usage Widget browser extension and hosts the downloads page.
 
 Next.js 16 App Router, static export (`output: "export"`), Tailwind CSS v4 +
-DaisyUI 5, deployed to GitHub Pages under `/claude.ai/`.
+DaisyUI 5, deployed to GitHub Pages under `/companion.claude.ai/`.
 
 ## Commands
 

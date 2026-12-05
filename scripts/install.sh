@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="https://github.com/hieudoanm/claude.ai/releases/latest/download"
+BASE_URL="https://github.com/hieudoanm/companion.claude.ai/releases/latest/download"
 
 # Release asset names (produced by CI from the Makefile output):
 #   claude-usage-v{2,3}.{zip,xpi,crx}

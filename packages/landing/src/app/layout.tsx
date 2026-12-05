@@ -9,12 +9,13 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('claudeai-
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/claude.ai';
-const BASE = process.env.NODE_ENV === 'production' ? '/claude.ai' : '';
+const GITHUB = 'https://github.com/hieudoanm/companion.claude.ai';
+const BASE =
+  process.env.NODE_ENV === 'production' ? '/companion.claude.ai' : '';
 // next/image with unoptimized does not apply basePath — mirror next.config.ts.
 const LOGO =
   process.env.NODE_ENV === 'production'
-    ? '/claude.ai/logo.svg'
+    ? '/companion.claude.ai/logo.svg'
     : '/logo.svg';
 
 const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
@@ -23,10 +24,10 @@ const DESCRIPTION =
   'Claude Usage Widget — a free, open-source browser extension that shows your Claude plan usage (5-hour session and weekly windows) in a floating widget on claude.ai. Manifest V2 and V3 builds for Chromium and Firefox.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/claude.ai/'),
+  metadataBase: new URL('https://hieudoanm.github.io/companion.claude.ai/'),
   title: {
-    default: 'claude.ai — Claude Usage Widget',
-    template: '%s — claude.ai',
+    default: 'companion.claude.ai — Claude Usage Widget',
+    template: '%s — companion.claude.ai',
   },
   description: DESCRIPTION,
   keywords: [
@@ -40,11 +41,11 @@ export const metadata: Metadata = {
   authors: [{ name: 'Hieu Doan', url: 'https://hieudoanm.github.io' }],
   category: 'personal',
   openGraph: {
-    siteName: 'claude.ai',
+    siteName: 'companion.claude.ai',
     type: 'website',
-    title: 'claude.ai — Claude Usage Widget',
+    title: 'companion.claude.ai — Claude Usage Widget',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/claude.ai/',
+    url: 'https://hieudoanm.github.io/companion.claude.ai/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -61,8 +62,8 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'claude.ai',
-      url: 'https://hieudoanm.github.io/claude.ai/',
+      name: 'companion.claude.ai',
+      url: 'https://hieudoanm.github.io/companion.claude.ai/',
       description: DESCRIPTION,
     },
     {
@@ -72,7 +73,7 @@ const JSON_LD = {
       operatingSystem: 'Chrome, Edge, Firefox',
       description:
         'Open-source browser extension that shows your Claude plan usage — 5-hour session and weekly windows — in a floating widget on claude.ai.',
-      codeRepository: 'https://github.com/hieudoanm/claude.ai',
+      codeRepository: 'https://github.com/hieudoanm/companion.claude.ai',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],
@@ -95,14 +96,14 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="claude.ai"
+        name="companion.claude.ai"
         logoSrc={LOGO}
         links={NAV_LINKS}
         githubUrl={GITHUB}
       />
       {children}
       <Footer
-        name="claude.ai"
+        name="companion.claude.ai"
         tagline="Claude Usage Widget · MIT licensed"
         githubUrl={GITHUB}
       />

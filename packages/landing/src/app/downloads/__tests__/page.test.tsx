@@ -8,28 +8,28 @@ const html = renderToStaticMarkup(<Downloads />);
 describe('downloads page', () => {
   it('links the MV3 Chromium artifacts', () => {
     expect(html).toContain(
-      'href="https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v3.crx"'
+      'href="https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v3.crx"'
     );
     expect(html).toContain(
-      'href="https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v3.zip"'
+      'href="https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v3.zip"'
     );
   });
 
   it('links the MV2 Firefox artifacts', () => {
     expect(html).toContain(
-      'href="https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v2.xpi"'
+      'href="https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v2.xpi"'
     );
     expect(html).toContain(
-      'href="https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v2.zip"'
+      'href="https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v2.zip"'
     );
   });
 
   it('links the extension source and latest release', () => {
     expect(html).toContain(
-      'href="https://github.com/hieudoanm/claude.ai/tree/master/packages/extensions/browsers"'
+      'href="https://github.com/hieudoanm/companion.claude.ai/tree/master/packages/extensions/browsers"'
     );
     expect(html).toContain(
-      'href="https://github.com/hieudoanm/claude.ai/releases/latest"'
+      'href="https://github.com/hieudoanm/companion.claude.ai/releases/latest"'
     );
   });
 });

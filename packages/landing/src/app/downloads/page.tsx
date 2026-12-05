@@ -7,11 +7,11 @@ import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download Claude Usage Widget — the free, open-source browser extension that shows your Claude plan usage on claude.ai — for Chromium and Firefox.',
+    'Download Claude Usage Widget — the free, open-source browser extension that shows your Claude plan usage on companion.claude.ai — for Chromium and Firefox.',
   alternates: { canonical: '/downloads/' },
 };
 
-const REPO = 'https://github.com/hieudoanm/claude.ai';
+const REPO = 'https://github.com/hieudoanm/companion.claude.ai';
 const RELEASES = `${REPO}/releases/latest/download`;
 const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;
 

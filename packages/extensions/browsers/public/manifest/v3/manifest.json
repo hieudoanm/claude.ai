@@ -15,7 +15,7 @@
       "id": "claude-usage@hieudoanm.github.io"
     }
   },
-  "homepage_url": "https://github.com/hieudoanm/claude.ai",
+  "homepage_url": "https://github.com/hieudoanm/companion.claude.ai",
   "offline_enabled": true,
   "permissions": ["storage"],
   "host_permissions": ["https://claude.ai/*", "https://www.claude.ai/*"],

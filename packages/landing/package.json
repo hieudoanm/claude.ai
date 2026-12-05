@@ -35,7 +35,7 @@
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
-  "description": "claude.ai — static landing site for the Claude usage widget extension",
+  "description": "companion.claude.ai — static landing site for the Claude usage widget extension",
   "engines": {
     "node": "26.14.0"
   },

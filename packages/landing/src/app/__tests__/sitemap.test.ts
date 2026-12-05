@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import sitemap from '../sitemap';
 
-const SITE_URL = 'https://hieudoanm.github.io/claude.ai/';
+const SITE_URL = 'https://hieudoanm.github.io/companion.claude.ai/';
 
 describe('sitemap', () => {
   it('lists the home and downloads routes', () => {

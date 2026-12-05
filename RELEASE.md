@@ -7,27 +7,27 @@ telemetry, no data leaving your browser.
 
 ### Downloads
 
-| Browser | Assets |
-| --- | --- |
-| Chromium (MV3) | [claude-usage-v3.crx](https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v3.crx) · [claude-usage-v3.zip](https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v3.zip) · [claude-usage-v3.xpi](https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v3.xpi) |
-| Firefox / legacy (MV2) | [claude-usage-v2.xpi](https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v2.xpi) · [claude-usage-v2.zip](https://github.com/hieudoanm/claude.ai/releases/latest/download/claude-usage-v2.zip) |
+| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chromium (MV3)         | [claude-usage-v3.crx](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v3.crx) · [claude-usage-v3.zip](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v3.zip) · [claude-usage-v3.xpi](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v3.xpi) |
+| Firefox / legacy (MV2) | [claude-usage-v2.xpi](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v2.xpi) · [claude-usage-v2.zip](https://github.com/hieudoanm/companion.claude.ai/releases/latest/download/claude-usage-v2.zip)                                                                                                                        |
 
 Or install from the command line:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/claude.ai/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.claude.ai/master/scripts/install.sh | bash
 # flags: --chrome (default) | --firefox | --legacy | --all
 ```
 
 ### Install
 
 - **Chrome/Edge/Brave** — drag `claude-usage-v3.crx` onto `chrome://extensions`,
-  or unzip `claude-usage-v3.zip` and *Load unpacked*.
-- **Firefox** — open `about:debugging` → *This Firefox* → *Load Temporary
-  Add-on* → pick `claude-usage-v2.xpi`.
+  or unzip `claude-usage-v3.zip` and _Load unpacked_.
+- **Firefox** — open `about:debugging` → _This Firefox_ → _Load Temporary
+  Add-on_ → pick `claude-usage-v2.xpi`.
 
 ### Links
 
-- [Landing site & docs](https://hieudoanm.github.io/claude.ai/)
-- [Source](https://github.com/hieudoanm/claude.ai/tree/master/packages/extensions/browsers)
-- [Contributing](https://github.com/hieudoanm/claude.ai/blob/master/CONTRIBUTING.md)
+- [Landing site & docs](https://hieudoanm.github.io/companion.claude.ai/)
+- [Source](https://github.com/hieudoanm/companion.claude.ai/tree/master/packages/extensions/browsers)
+- [Contributing](https://github.com/hieudoanm/companion.claude.ai/blob/master/CONTRIBUTING.md)

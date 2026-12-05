@@ -5,12 +5,12 @@
   "description": "Claude usage browser extension - floating widget on claude.ai showing plan usage (5-hour session and weekly windows) from the same-origin usage API.",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/hieudoanm/claude.ai.git"
+    "url": "git+ssh://git@github.com/hieudoanm/companion.claude.ai.git"
   },
   "bugs": {
-    "url": "https://github.com/hieudoanm/claude.ai/issues"
+    "url": "https://github.com/hieudoanm/companion.claude.ai/issues"
   },
-  "homepage": "https://github.com/hieudoanm/claude.ai",
+  "homepage": "https://github.com/hieudoanm/companion.claude.ai",
   "author": {
     "name": "hieudoanm",
     "email": "hieu.doan.professional@gmail.com",

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/claude.ai';
+const GITHUB = 'https://github.com/hieudoanm/companion.claude.ai';
 const EXTENSION = `${GITHUB}/tree/master/packages/extensions/browsers`;
 
 const FEATURES = [

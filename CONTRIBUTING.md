@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve claude.ai tools. The repo is a pnpm + Turborepo
+Thanks for helping companion.claude.ai tools —. The repo is a pnpm + Turborepo
 monorepo: a browser extension (`packages/extensions/browsers`) and a
 static-export landing page (`packages/landing`).
 
@@ -35,7 +35,7 @@ commits must follow Conventional Commits (`feat:`, `fix:`, `docs:`, …).
   (see `packages/extensions/browsers/Makefile` and the landing downloads
   page) — keep CI, `scripts/install*.sh`, and the downloads page in sync.
 - `packages/landing` is a static export (`output: "export"`); `basePath`
-  is `/claude.ai` in production.
+  is `/companion.claude.ai` in production.
 - No secrets or real usage tokens in code, tests, or fixtures.
 
 ## Releasing

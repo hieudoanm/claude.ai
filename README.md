@@ -1,6 +1,6 @@
-# claude.ai tools
+# companion.claude.ai tools
 
-[![CI](https://github.com/hieudoanm/claude.ai/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/claude.ai/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.claude.ai/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/companion.claude.ai/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Browser extension for [claude.ai](https://claude.ai) that shows your Claude
 plan usage (5-hour session and weekly windows) in a floating widget.

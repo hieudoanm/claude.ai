@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
 
   output: 'export',
   trailingSlash: true,
-  // GitHub Pages project site lives under /claude.ai/
-  basePath: NODE_ENV === 'production' ? '/claude.ai' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/claude.ai' : '',
+  // GitHub Pages project site lives under /companion.claude.ai/
+  basePath: NODE_ENV === 'production' ? '/companion.claude.ai' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/companion.claude.ai' : '',
   images: { unoptimized: true },
 };
 
